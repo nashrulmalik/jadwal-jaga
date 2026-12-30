@@ -2,7 +2,6 @@ import { MONTHS } from './parser.js';
 
 const HEADS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Ahad'];
 const INK = { pagi: '#a45200', siang: '#08697f', malam: '#46349a', lain: '#3a423d', cuti: '#2c6b34' };
-const HEART = 'M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z';
 
 export async function drawCalendar(view) {
   await Promise.all(['400 20px Hind', '500 20px Hind', '700 20px Hind'].map((f) => document.fonts.load(f)));
@@ -17,22 +16,22 @@ export async function drawCalendar(view) {
   c.fillRect(0, 0, W, canvas.height);
   c.textBaseline = 'alphabetic';
 
-  // Judul, hati, bulan: dipusatkan sebagai satu kesatuan dan dikecilkan bila kepanjangan.
+  // Judul tebal dan bulan biasa, dipusatkan bersama dan dikecilkan bila kepanjangan.
   const period = `${MONTHS[view.month - 1]} ${view.year}`;
-  let size = 46;
-  const heart = () => size * 1.75;
-  const width = () => { c.font = `500 ${size}px Hind`; return c.measureText(view.title).width + heart() + c.measureText(period).width; };
-  while (width() > W - pad * 2 && size > 18) size -= 2;
-  let x = (W - width()) / 2;
-  c.fillStyle = '#d42f77';
+  let size = 46, titleW, periodW;
+  const total = () => {
+    c.font = `700 ${size}px Hind`;
+    titleW = c.measureText(view.title).width;
+    c.font = `400 ${size}px Hind`;
+    periodW = c.measureText(period).width;
+    return titleW + size * 0.4 + periodW;
+  };
+  while (total() > W - pad * 2 && size > 18) size -= 2;
+  const x = (W - total()) / 2;
+  c.fillStyle = '#26302a';
+  c.fillText(period, x + titleW + size * 0.4, 106);
+  c.font = `700 ${size}px Hind`;
   c.fillText(view.title, x, 106);
-  x += c.measureText(view.title).width;
-  c.save();
-  c.translate(x + heart() / 2 - size / 2, 106 - size * 0.8);
-  c.scale(size / 24, size / 24);
-  c.fill(new Path2D(HEART));
-  c.restore();
-  c.fillText(period, x + heart(), 106);
 
   c.textAlign = 'center';
   HEADS.forEach((h, i) => {
