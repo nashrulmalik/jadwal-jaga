@@ -1,0 +1,4 @@
+node_modules/
+# jangan pernah commit jadwal asli
+*.pdf
+!contoh.pdf

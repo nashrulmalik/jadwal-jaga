@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Jaga: kalender bulanan dari PDF</title>
+<meta name="description" content="Ubah PDF jadwal jaga menjadi kalender bulanan untuk satu nama. PDF diproses di perangkatmu.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Jadwal Jaga</h1>
+  <p id="file-info"></p>
+</header>
+
+<main>
+  <section id="upload" class="upload">
+    <p id="intro" class="intro">Unggah PDF jadwal, pilih nama, dan kalender bulanannya langsung jadi.</p>
+    <label class="button primary">
+      <span id="upload-label">Pilih PDF jadwal</span>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <button id="sample" class="link" type="button">Coba dengan contoh</button>
+  </section>
+  <p id="error" class="notice error" role="alert" hidden></p>
+
+  <section id="controls" class="controls" hidden>
+    <label id="month-field">Bulan <select id="month"></select></label>
+    <label>Nama <select id="name"></select></label>
+  </section>
+  <p id="mismatch" class="notice" hidden>Nama hari di PDF tidak cocok dengan bulan dan tahunnya. Periksa dulu sebelum dipakai.</p>
+
+  <section id="picker" hidden>
+    <h2 id="picker-title"></h2>
+    <div id="names" class="names"></div>
+  </section>
+
+  <section id="result" hidden>
+    <h2 class="cal-title">
+      <span class="title-box"><span id="title-size" aria-hidden="true"></span><input id="title" size="1" aria-label="Judul kalender, bisa diubah" maxlength="60" autocomplete="off" spellcheck="false"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg>
+      <span id="period"></span>
+    </h2>
+    <div class="calendar">
+      <div class="heads" aria-hidden="true">
+        <span>Sen<i>in</i></span><span>Sel<i>asa</i></span><span>Rab<i>u</i></span><span>Kam<i>is</i></span><span>Jum<i>at</i></span><span>Sab<i>tu</i></span><span class="ahad">Ahad</span>
+      </div>
+      <div id="grid" class="grid"></div>
+    </div>
+    <div class="foot">
+      <span class="legend"><b></b> Libur atau cuti</span>
+      <span id="summary"></span>
+    </div>
+    <div class="actions">
+      <button id="share" class="button" type="button" hidden>Bagikan</button>
+      <button id="png" class="button" type="button">Simpan gambar</button>
+      <button id="ics" class="button" type="button">Simpan ke kalender HP (.ics)</button>
+      <button id="print" class="button" type="button">Cetak</button>
+    </div>
+    <p class="hint">Tukar jaga? Ketuk tanggalnya untuk mengganti shift. Judul juga bisa diketuk untuk diubah.</p>
+  </section>
+</main>
+
+<p class="privacy">PDF dibaca di perangkat ini dan tidak dikirim ke server. Jadwal terakhir disimpan di browser ini saja.</p>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="editor-form">
+    <h2 id="editor-title"></h2>
+    <p id="editor-info"></p>
+    <div id="codes" class="codes"></div>
+    <label class="custom">Kode lain <input id="custom" maxlength="8" autocomplete="off"> <button class="button" type="submit">Pakai</button></label>
+    <div class="editor-actions">
+      <button id="restore" class="link" type="button">Kembalikan sesuai PDF</button>
+      <button id="close" class="button" type="button">Tutup</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
