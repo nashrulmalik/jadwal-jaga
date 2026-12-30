@@ -80,6 +80,26 @@ try {
   const png = await readFile(await (await wait).path());
   assert.equal(png.readUInt32BE(16), 1600);
 
+  // Cetak landscape muat satu halaman di A4 dan A3, untuk bulan 4, 5, dan 6 minggu.
+  const original = await page.evaluate(() => localStorage['jadwal-jaga-v1']);
+  for (const [weeks, year, month, n] of [[4, 2027, 2, 28], [5, 2027, 1, 31], [6, 2027, 8, 31]]) {
+    await page.evaluate(([json, y, mo, days]) => {
+      const s = JSON.parse(json);
+      s.monthKey = 'uji';
+      Object.assign(s.months[0], { key: 'uji', year: y, month: mo, daysInMonth: days });
+      for (const p of s.months[0].people) p.days = Array.from({ length: days }, (_, i) => p.days[i % 28]);
+      localStorage['jadwal-jaga-v1'] = JSON.stringify(s);
+    }, [original, year, month, n]);
+    await page.reload();
+    assert.equal(await page.locator('.cell').count(), weeks * 7);
+    for (const format of ['A4', 'A3']) {
+      const pdf = await page.pdf({ format, landscape: true, printBackground: true, ...(shots && { path: join(shots, `cetak-${format}-${weeks}.pdf`) }) });
+      assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length, 1, `${format}, ${weeks} minggu`);
+    }
+  }
+  await page.evaluate((json) => { localStorage['jadwal-jaga-v1'] = json; }, original);
+  await page.reload();
+
   // File yang salah memberi pesan dan tidak menghapus jadwal yang sudah ada.
   await page.setInputFiles('#file', { name: 'x.pdf', mimeType: 'application/pdf', buffer: Buffer.from('bukan pdf') });
   await page.waitForSelector('#error:not([hidden])');

@@ -109,6 +109,7 @@ function renderCalendar() {
   });
   const lead = view.days[0].column;
   const tail = (7 - ((lead + cells.length) % 7)) % 7;
+  $('grid').style.setProperty('--weeks', (lead + cells.length + tail) / 7);
   $('grid').replaceChildren(...blanks(lead), ...cells, ...blanks(tail));
 }
 

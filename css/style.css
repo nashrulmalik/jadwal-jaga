@@ -104,12 +104,23 @@ dialog::backdrop { background: rgb(38 48 42 / .45); }
   .actions .button { flex: 1 1 40%; }
 }
 
+/* Semua ukuran memakai vw supaya kalender ikut membesar dari A4 ke A3 dan
+   selalu muat satu halaman. Ukuran kertas dipilih di dialog cetak. */
 @media print {
-  @page { size: A4 landscape; margin: 10mm; }
+  @page { size: landscape; margin: 10mm; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  body { max-width: none; padding: 0; }
+  body { max-width: none; padding: 0; font-size: 1.5vw; }
   .top, .upload, .controls, .notice, .actions, .hint, .privacy { display: none !important; }
-  .cell { min-height: 26mm; break-inside: avoid; }
-  .cal-title { padding: 0 0 5mm; }
-  .today .date { background: none; color: var(--soft); }
+  .cal-title { padding: 0 0 1.2vw; font-size: 2.6vw; }
+  .calendar { margin: 0 2px; border-width: 1.5px; }
+  .heads i { display: inline; }
+  .heads span { padding: .6vw 0 .3vw; font-size: 1.5vw; }
+  .cell { min-height: 0; height: calc(54vw / var(--weeks, 6)); padding: 1.9vw 0 0; break-inside: avoid; }
+  .date, .today .date { top: .5vw; left: .7vw; min-width: 0; padding: 0; background: none; color: var(--soft); font-size: 1.4vw; }
+  .holiday .date { color: var(--red); }
+  .was { top: .5vw; right: .7vw; font-size: 1.3vw; }
+  .code { font-size: 2.7vw; line-height: 1.15; }
+  .place, .time { display: block; font-size: 1.2vw; line-height: 1.25; }
+  .foot { padding: 1vw 0 0; font-size: 1.3vw; }
+  .legend b { width: 1.8vw; height: 1.3vw; }
 }

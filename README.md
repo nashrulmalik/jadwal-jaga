@@ -10,6 +10,8 @@ Hijau muda berarti tidak jaga, `C` berarti cuti, dan tanggal merah mengikuti kol
 
 PDF dibaca di browser dan tidak dikirim ke server. Jadwal terakhir disimpan di browser itu saja. **Jangan commit PDF jadwal asli ke repo ini**; `contoh.pdf` memakai nama fiktif.
 
+Cetak memakai kertas landscape. Pilih A4 atau A3 di dialog cetak; ukurannya menyesuaikan dan selalu satu halaman.
+
 ## Format PDF yang didukung
 
 PDF hasil ekspor Google Sheets atau Excel (bukan scan) yang punya:
